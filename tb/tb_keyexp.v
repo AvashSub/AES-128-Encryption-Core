@@ -31,21 +31,19 @@ module tb_keyexp;
         rcons[5] = 8'h10;  rcons[6] = 8'h20;  rcons[7] = 8'h40;  rcons[8]  = 8'h80;
         rcons[9] = 8'h1b;  rcons[10] = 8'h36;
 
+        // Each step starts from the known-good previous key, so errors cannot cascade
         for (i = 1; i <= 10; i = i + 1) begin
             key_in = expected[i-1];
             rcon   = rcons[i];
             #1;
-            if (key_out !== expected[i]) begin
+            assert (key_out === expected[i]) else begin
                 errors = errors + 1;
-                $display("MISMATCH round %0d: got %h, expected %h", i, key_out, expected[i]);
+                $error("round %0d: got %h, expected %h", i, key_out, expected[i]);
             end
         end
 
-        if (errors == 0)
-            $display("PASS: all 10 round keys match FIPS-197");
-        else
-            $display("FAIL: %0d round keys wrong", errors);
-
+        if (errors == 0) $display("PASS: all 10 round keys match FIPS-197");
+        else             $display("FAIL: %0d round keys wrong", errors);
         $finish;
     end
 endmodule
