@@ -4,3 +4,7 @@ INCA_libs/
 *.vcd
 *.fsdb
 *.log
+xcelium.d/
+xrun.history
+xrun.log
+*.save
