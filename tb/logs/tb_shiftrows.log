@@ -1,0 +1,41 @@
+xrun: 26.03-s007: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun	26.03-s007: Started on Nov 25, 2026 at 17:28:32 EST
+xrun
+	-sv
+	-access +rwc
+	-logfile logs/tb_shiftrows.log
+	tb_shiftrows.v
+	../rtl/shiftrows.v
+file: ../rtl/shiftrows.v
+	module worklib.shiftrows:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_shiftrows:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.shiftrows:v <0x1678291e>
+			streams:  18, words:  4316
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:               4       4
+		Expanded wires:        128      16
+		Vectored wires:         18       -
+		Initial blocks:          1       1
+		Cont. assignments:      33      18
+		Pseudo assignments:      1       -
+		Assertions:              2       2
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_shiftrows:v
+Loading snapshot worklib.tb_shiftrows:v .................... Done
+xcelium> source /ECEnet/Apps1/linux/Cadence/XCELIUM2603/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS: shiftrows matches FIPS-197 and the index pattern
+Simulation complete via $finish(1) at time 2 NS + 0
+./tb_shiftrows.v:31         $finish;
+xcelium> exit
+TOOL:	xrun	26.03-s007: Exiting on Nov 25, 2026 at 17:28:36 EST  (total: 00:00:04)

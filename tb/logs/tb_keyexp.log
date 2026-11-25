@@ -1,0 +1,48 @@
+xrun: 26.03-s007: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun	26.03-s007: Started on Nov 25, 2026 at 17:28:40 EST
+xrun
+	-sv
+	-access +rwc
+	-logfile logs/tb_keyexp.log
+	tb_keyexp.v
+	../rtl/keyexp.v
+	../rtl/sbox.v
+file: ../rtl/keyexp.v
+	module worklib.keyexp:v
+		errors: 0, warnings: 0
+file: ../rtl/sbox.v
+	module worklib.sbox:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_keyexp:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.sbox:v <0x33c92d4d>
+			streams:   1, words:  7778
+		worklib.keyexp:v <0x0d671d00>
+			streams:   9, words:  1783
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 6       3
+		Registers:              11       8
+		Expanded wires:         32       4
+		Vectored wires:         17       -
+		Always blocks:           4       1
+		Initial blocks:          1       1
+		Cont. assignments:       8      11
+		Pseudo assignments:      3       -
+		Assertions:              1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_keyexp:v
+Loading snapshot worklib.tb_keyexp:v .................... Done
+xcelium> source /ECEnet/Apps1/linux/Cadence/XCELIUM2603/tools/xcelium/files/xmsimrc
+xcelium> run
+PASS: all 10 round keys match FIPS-197
+Simulation complete via $finish(1) at time 10 NS + 0
+./tb_keyexp.v:47         $finish;
+xcelium> exit
+TOOL:	xrun	26.03-s007: Exiting on Nov 25, 2026 at 17:28:44 EST  (total: 00:00:04)
