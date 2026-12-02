@@ -1,0 +1,954 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2026 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+Licensing (25.02-p001) initialized with server/s 5280@cadencelm.coe.neu.edu:27000@synopsyslm.coe.neu.edu:1717@mentorlm.coe.neu.edu at [12-02-2026 12:06:26.436995]
+
+
+Version: 26.10-p002_1, built Tue Jun 16 13:05:44 PDT 2026
+Options: -files syn.tcl -log logs/genus.log 
+Date:    Wed Dec 02 12:06:31 2026
+Host:    Iota.coe.neu.edu (x86_64 w/Linux 4.18.0-553.104.1.el8_10.x86_64) (6cores*24cpus*1physical cpu*Intel(R) Xeon(R) CPU X5650 @ 2.67GHz 12288KB) (49151496KB)
+PID:     1922435
+OS:      Rocky Linux 8.10 (Green Obsidian)
+
+Checking out license: Genus_Synthesis
+License checkout complete (0 seconds elapsed).
+Using CFE kit 26.10-s031_1, version 3239472, compiled for GBI
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Finished executable startup (8 seconds elapsed).
+
+Loading tool scripts...
+Finished loading tool scripts (46 seconds elapsed).
+
+#@ Processing -files option
+@genus:root: 1> source syn.tcl
+#@ Begin verbose source ./syn.tcl
+@file(syn.tcl) 2: set DESIGN aes128_core
+@file(syn.tcl) 3: set lib $::env(LIB_FILE)
+@file(syn.tcl) 5: set_db init_lib_search_path [file dirname $lib]
+  Setting attribute of root '/': 'init_lib_search_path' = /ECEnet/Apps1/linux/FreePDK45/osu_soc/lib/files
+@file(syn.tcl) 6: set_db library [file tail $lib]
+
+  Message Summary for Library gscl45nm.lib:
+  *****************************************
+  Missing library level attribute. [LBR-516]: 1
+  *****************************************
+ 
+Info    : Created nominal operating condition. [LBR-412]
+        : Operating condition '_nominal_' was created for the PVT values (1.000000, 1.100000, 27.000000) in library 'gscl45nm.lib'.
+        : The nominal operating condition is represented, either by the nominal PVT values specified in the library source (via nom_process,nom_voltage and nom_temperature respectively), or by the default PVT values (1.0,1.0,1.0).
+  Setting attribute of root '/': 'library' = gscl45nm.lib
+@file(syn.tcl) 8: read_hdl [list ../rtl/sbox.v ../rtl/mixcolumns.v ../rtl/shiftrows.v \
+               ../rtl/addroundkey.v ../rtl/keyexp.v ../rtl/aes128_core.v]
+Info    : Analyzing Verilog file '../rtl/sbox.v' [VLOG-1482]
+Info    : Analyzing Verilog file '../rtl/mixcolumns.v' [VLOG-1482]
+Info    : Analyzing Verilog file '../rtl/shiftrows.v' [VLOG-1482]
+Info    : Analyzing Verilog file '../rtl/addroundkey.v' [VLOG-1482]
+Info    : Analyzing Verilog file '../rtl/keyexp.v' [VLOG-1482]
+Info    : Analyzing Verilog file '../rtl/aes128_core.v' [VLOG-1482]
+@file(syn.tcl) 10: elaborate $DESIGN
+Info    : Elaborate module aes128_core [CFE-3007]
+Info    : Elaborating level=1 'aes128_core' (../rtl/aes128_core.v:5:1) [CFE-4218]
+Info    : Elaborating level=2 'sbox' (../rtl/sbox.v:1:1) [CFE-4218]
+Info    : Done elaborating level=2 (cpu=0) [CFE-4220]
+Info    : Elaborating level=2 'shiftrows' (../rtl/shiftrows.v:6:1) [CFE-4218]
+Info    : Done elaborating level=2 (cpu=0) [CFE-4220]
+Info    : Elaborating level=2 'mixcolumns' (../rtl/mixcolumns.v:4:1) [CFE-4218]
+Info    : Done elaborating level=2 (cpu=0) [CFE-4220]
+Info    : Elaborating level=2 'keyexp' (../rtl/keyexp.v:5:1) [CFE-4218]
+Info    : Done elaborating level=2 (cpu=0) [CFE-4220]
+Info    : Elaborating level=2 'addroundkey' (../rtl/addroundkey.v:2:1) [CFE-4218]
+Info    : Done elaborating level=2 (cpu=0) [CFE-4220]
+Info    : Done elaborating level=1 (cpu=0) [CFE-4220]
+optimize module aes128_core
++-----------------+---------+---------+--------+--------+-------+--------+
+| xform           | accepts | rejects | levels |   area |   cpu |  bytes |
++-----------------+---------+---------+--------+--------+-------+--------+
+| array_sel_cse   |       0 |       0 |     35 |  11241 |    39 | 2.591G |
+| array           |       0 |       0 |     35 |  11241 |    39 | 2.591G |
+| array_cse       |       0 |       0 |     35 |  11241 |    39 | 2.591G |
+| array_cas       |       0 |       0 |     35 |  11241 |    39 | 2.591G |
+| array_implement |       0 |       0 |     35 |  11241 |    39 | 2.591G |
+| inline          |       8 |       0 |     35 |  11241 |    39 | 2.591G |
+| preserve        |       0 |     186 |     35 |  11241 |    39 | 2.591G |
+| process         |       0 |       0 |     35 |  11241 |    39 | 2.591G |
+| preserve        |       0 |     186 |     35 |  11241 |    39 | 2.591G |
+| constant_index  |       0 |      86 |     35 |  11241 |    39 | 2.591G |
+| tristate        |       0 |       0 |     35 |  11241 |    39 | 2.591G |
+| control         |       7 |       0 |     29 |  14112 |    39 | 2.591G |
+| clean_cassign   |       0 |     111 |     29 |  14112 |    39 | 2.591G |
+| wire            |     108 |       3 |     29 |  14112 |    39 | 2.591G |
+| merge           |       0 |      16 |     29 |  14112 |    39 | 2.591G |
+| clean_bitconcat |       1 |       7 |     29 |  14112 |    39 | 2.591G |
+| identity        |       0 |      61 |     29 |  14112 |    39 | 2.591G |
+| operator_share  |       0 |      29 |     29 |  14112 |    39 | 2.591G |
+| cse             |      29 |       0 |     29 |  13935 |    39 | 2.591G |
+| ssm             |       0 |       0 |     29 |  13935 |    39 | 2.591G |
+| index_chain     |       0 |     133 |     29 |  13935 |    39 | 2.591G |
+| trim            |      49 |     333 |     29 |  13935 |    39 | 2.591G |
+| identity        |       0 |      52 |     29 |  13935 |    39 | 2.591G |
+| operator_share  |       0 |      22 |     29 |  13935 |    39 | 2.591G |
+| propagate       |      13 |     210 |     29 |  13917 |    39 | 2.591G |
+| share_decoders  |       0 |       0 |     29 |  13917 |    39 | 2.591G |
+| simplify        |      16 |      87 |     22 |  10488 |    39 | 2.591G |
+| exponent        |       0 |       0 |     22 |  10488 |    39 | 2.591G |
+| wire            |      10 |       3 |     22 |  10488 |    39 | 2.591G |
+| include_mux     |       1 |      27 |     22 |  10010 |    39 | 2.591G |
+| collapse_mux    |       1 |       7 |     21 |   9835 |    39 | 2.591G |
+| condition       |       0 |      14 |     21 |   9835 |    39 | 2.591G |
+| decoder         |       0 |       0 |     21 |   9835 |    39 | 2.591G |
+| simplify        |       1 |      84 |     21 |   9835 |    39 | 2.591G |
+| variable_index  |       0 |       0 |     21 |   9835 |    39 | 2.591G |
+| cse             |       0 |       0 |     21 |   9835 |    39 | 2.591G |
+| ccp             |       0 |      14 |     21 |   9835 |    39 | 2.591G |
+| csa             |       0 |       0 |     21 |   9835 |    39 | 2.591G |
+| trunc_round     |       0 |       0 |     21 |   9835 |    39 | 2.591G |
+| extension       |       0 |      91 |     21 |   9835 |    39 | 2.591G |
+| prune           |       0 |       8 |     21 |   9835 |    39 | 2.591G |
+| propagate       |       5 |     194 |     21 |   9835 |    39 | 2.591G |
+| trim            |       0 |     334 |     21 |   9835 |    39 | 2.591G |
+| pricase         |       0 |      14 |     21 |   9835 |    39 | 2.591G |
+| combine_sop     |       1 |      13 |     21 |   9835 |    39 | 2.591G |
+| wire            |       0 |       3 |     21 |   9835 |    39 | 2.591G |
+| sva_chain       |       0 |       0 |     21 |   9835 |    39 | 2.591G |
+| tristate_chain  |       0 |       0 |     21 |   9835 |    39 | 2.591G |
+| mult_shift      |       0 |       0 |     21 |   9835 |    39 | 2.591G |
+| simplify_oper   |       0 |       4 |     21 |   9835 |    39 | 2.591G |
+| control_mux     |       0 |       0 |     21 |   9835 |    39 | 2.591G |
++-----------------+---------+---------+--------+--------+-------+--------+
+Info    : Implementing module aes128_core [CFE-6011]
+Info    : Implementing module sbox [CFE-6011]
+Info    : Done implementing module sbox (size=2/cache=260/cpu=0) [CFE-6012]
+Info    : Implementing module shiftrows [CFE-6011]
+Info    : Done implementing module shiftrows (size=17/cache=35/cpu=0) [CFE-6012]
+Info    : Implementing module mixcolumns [CFE-6011]
+Info    : Done implementing module mixcolumns (size=41/cache=55/cpu=0) [CFE-6012]
+Info    : Implementing module keyexp [CFE-6011]
+Info    : Done implementing module keyexp (size=26/cache=41/cpu=0) [CFE-6012]
+Info    : Implementing module addroundkey [CFE-6011]
+Info    : Done implementing module addroundkey (size=1/cache=5/cpu=0) [CFE-6012]
+Info    : Done implementing module aes128_core (size=113/cache=236/cpu=1) [CFE-6012]
+Info    : Done implementing top module aes128_core [CFE-6022]
+Checking for source RTL...
+Check completed for source RTL.
+Running Unified Mux Engine Tricks...
+Completed Unified Mux Engine Tricks
+
+Stage: post_elab
+-------------------------------------------------------
+| Trick             | Accepts | Rejects | Runtime (s) | 
+-------------------------------------------------------
+| ume_constant_bmux |       1 |       0 |        0.45 | 
+| ume_cse           |       1 |       0 |        0.02 | 
+| other transforms  |       0 |       0 |        0.01 | 
+-------------------------------------------------------
+Starting optimize datapath shifters [v1.0] (stage: post_elab, startdef: aes128_core, recur: true)
+Completed optimize datapath shifters (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting clip mux common data inputs [v1.0] (stage: post_elab, startdef: aes128_core, recur: true)
+Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting clip the non-user hierarchies [v2.0] (stage: post_elab, startdef: aes128_core, recur: true)
+Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting basic netlist cleanup [v1.0] (stage: post_elab, startdef: aes128_core, recur: true)
+Completed basic netlist cleanup (accepts: 0, rejects: 0, runtime: 0.000s)
+
+Stage: post_elab
+------------------------------------------------------
+| Transform        | Accepts | Rejects | Runtime (s) | 
+------------------------------------------------------
+| other transforms |       0 |       0 |        0.00 | 
+------------------------------------------------------
+Info    : Done Elaborating Design. [ELAB-3]
+        : Done elaborating 'aes128_core'.
+UM:   flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   elaborate
+@file(syn.tcl) 11: check_design -unresolved
+
+
+ 	 Check Design Report (c)
+	 ------------------- 
+
+  Unresolved References & Empty Modules
+  ------------------------------------- 
+No unresolved references in design 'aes128_core'
+
+No empty modules in design 'aes128_core'
+
+  Done Checking the design.
+@file(syn.tcl) 14: foreach c {TBUFX1 TBUFX2 LATCH} { catch {set_db [get_db base_cells $c] .dont_use true} }
+  Setting attribute of base_cell 'TBUFX1': 'dont_use' = true
+  Setting attribute of base_cell 'TBUFX2': 'dont_use' = true
+  Setting attribute of base_cell 'LATCH': 'dont_use' = true
+@file(syn.tcl) 16: read_sdc ./constraints.sdc
+  Library has 25 usable logic and 3 usable sequential lib-cells.
+Statistics for commands executed by read_sdc:
+ "all_inputs"               - successful      1 , failed      0 (runtime  0.00)
+ "all_outputs"              - successful      1 , failed      0 (runtime  0.00)
+ "create_clock"             - successful      1 , failed      0 (runtime  0.03)
+ "get_clocks"               - successful      1 , failed      0 (runtime  0.00)
+ "get_ports"                - successful      2 , failed      0 (runtime  0.01)
+ "remove_from_collection"   - successful      1 , failed      0 (runtime  0.00)
+ "set_clock_uncertainty"    - successful      1 , failed      0 (runtime  0.00)
+ "set_input_delay"          - successful      1 , failed      0 (runtime  0.01)
+ "set_output_delay"         - successful      1 , failed      0 (runtime  0.00)
+read_sdc completed in 00:00:00 (hh:mm:ss)
+@file(syn.tcl) 18: set_db syn_generic_effort medium
+  Setting attribute of root '/': 'syn_generic_effort' = medium
+@file(syn.tcl) 19: set_db syn_map_effort     medium
+  Setting attribute of root '/': 'syn_map_effort' = medium
+@file(syn.tcl) 20: set_db syn_opt_effort     medium
+  Setting attribute of root '/': 'syn_opt_effort' = medium
+@file(syn.tcl) 21: syn_generic
+stamp 'PBS_Generic-Start' being created for table 'pbs_debug'
+
+  Total Time (Wall) |  Stage Time (Wall)  |   % (Wall)   |    Date - Time     |  Memory   | Stage
+--------------------+---------------------+--------------+--------------------+-----------+----------------------
+ 00:00:37(00:00:44) |  00:00:00(00:00:00) |   0.0(  0.0) |   12:07:19 (Dec02) |  878.1 MB | PBS_Generic-Start
+--------------------+---------------------+--------------+--------------------+-----------+----------------------
+Number of threads: 8 * 1   (id: pbs_debug, time_info v1.57)
+Info: (*N*) indicates data that was populated from previously saved time_info database
+Info: CPU time includes time of parent + longest thread
+Begin Early SOP Optimizations.
+
+Created 2 SOP partitions
+Info    : Attempting to launch a super-threading server. [ST-120]
+        : Attempting to Launch server 1 of 8.
+        : The tool is entering super-threading mode and is launching a CPU server process.  This is enabled by the root attribute 'super_thread_servers' or 'auto_super_thread'.
+Info    : Connection established with super-threading server. [ST-110]
+        : The server 'localhost_1_0' is forked process '1923346' on this host.
+        : The tool is entering super-threading mode and has established a connection with a CPU server process.  This is enabled by the root attributes 'super_thread_servers' or 'auto_super_thread'.
+Info    : Connection established with super-threading server. [ST-110]
+        : The server 'localhost_1_1' is forked process '1923360' on this host.
+Info    : Connection established with super-threading server. [ST-110]
+        : The server 'localhost_1_2' is forked process '1923362' on this host.
+Info    : Connection established with super-threading server. [ST-110]
+        : The server 'localhost_1_3' is forked process '1923364' on this host.
+Info    : Connection established with super-threading server. [ST-110]
+        : The server 'localhost_1_4' is forked process '1923366' on this host.
+Info    : Connection established with super-threading server. [ST-110]
+        : The server 'localhost_1_5' is forked process '1923368' on this host.
+Info    : Connection established with super-threading server. [ST-110]
+        : The server 'localhost_1_6' is forked process '1923370' on this host.
+Info    : Connection established with super-threading server. [ST-110]
+        : The server 'localhost_1_7' is forked process '1923372' on this host.
+        Distributing super-thread jobs: _SOP_1_aes128_core _SOP_2_mixcolumns
+          Sending '_SOP_1_aes128_core' to server 'localhost_1_5'...
+            Sent '_SOP_1_aes128_core' to server 'localhost_1_5'.
+          Sending '_SOP_2_mixcolumns' to server 'localhost_1_4'...
+            Sent '_SOP_2_mixcolumns' to server 'localhost_1_4'.
+          Received '_SOP_2_mixcolumns' from server 'localhost_1_4'. (337 ms elapsed)
+          Received '_SOP_1_aes128_core' from server 'localhost_1_5'. (1792 ms elapsed)
+Starting recase case-box optimization [v1.0] (stage: pre_early_sop, startdef: @_SOP_1_aes128_core, recur: true)
+Completed recase case-box optimization (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting datapath recasting [v1.0] (stage: pre_early_sop, startdef: @_SOP_1_aes128_core, recur: true)
+Completed datapath recasting (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting mux data reorder optimization [v1.0] (stage: pre_early_sop, startdef: @_SOP_1_aes128_core, recur: true)
+Completed mux data reorder optimization (accepts: 0, rejects: 0, runtime: 0.000s)
+
+Stage: pre_early_sop
+------------------------------------------------------
+| Transform        | Accepts | Rejects | Runtime (s) | 
+------------------------------------------------------
+| other transforms |       0 |       0 |        0.00 | 
+------------------------------------------------------
+Info : Early datapath optimizations applied in '@_SOP_1_aes128_core':
+       sop (2), input_constant_speculation (0)
+
+Starting recase case-box optimization [v1.0] (stage: pre_early_sop, startdef: @_SOP_2_mixcolumns, recur: true)
+Completed recase case-box optimization (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting datapath recasting [v1.0] (stage: pre_early_sop, startdef: @_SOP_2_mixcolumns, recur: true)
+Completed datapath recasting (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting mux data reorder optimization [v1.0] (stage: pre_early_sop, startdef: @_SOP_2_mixcolumns, recur: true)
+Completed mux data reorder optimization (accepts: 0, rejects: 0, runtime: 0.000s)
+
+Stage: pre_early_sop
+------------------------------------------------------
+| Transform        | Accepts | Rejects | Runtime (s) | 
+------------------------------------------------------
+| other transforms |       0 |       0 |        0.00 | 
+------------------------------------------------------
+Info : Early datapath optimizations applied in '@_SOP_2_mixcolumns':
+       sop (0), input_constant_speculation (0)
+
+Postponed partition assembly.
+Applying result to _SOP_1_aes128_core
+Applying result to _SOP_2_mixcolumns
+
++-----------+------------------+-----+----------------------+---------------------------+
+|   Host    |     Machine      | CPU | Physical Memory (MB) | Peak Physical Memory (MB) |
++-----------+------------------+-----+----------------------+---------------------------+
+| localhost | Iota.coe.neu.edu |  8  |        991.9         |           991.9           |
++-----------+------------------+-----+----------------------+---------------------------+
+
++---------------+----------------------+---------------------------+
+|    Server     | Physical Memory (MB) | Peak Physical Memory (MB) |
++---------------+----------------------+---------------------------+
+| localhost_1_0 |    654.4 [1] [3]     |        [1] [2] [3]        |
+| localhost_1_6 |       73.0 [4]       |          [4] [2]          |
+| localhost_1_3 |       73.0 [4]       |          [4] [2]          |
+| localhost_1_4 |       99.6 [4]       |          [4] [2]          |
+| localhost_1_5 |      111.8 [4]       |          [4] [2]          |
+| localhost_1_1 |       73.0 [4]       |          [4] [2]          |
+| localhost_1_2 |       73.0 [4]       |          [4] [2]          |
+| localhost_1_7 |       73.0 [4]       |          [4] [2]          |
++---------------+----------------------+---------------------------+
+[1] Memory is included in main process.
+[2] Peak physical memory is not available for forked background servers.
+[3] Memory of child processes is included.
+[4] Memory is included in parent localhost_1_0.
+
+End Early SOP Optimizations.
+
+INFO: running early constant propagation ...
+INFO: starting virtual flat constant propagation ...
+INFO: virtual flat constant propagation committed 0 constant seqs from 0 defs to netlist.
+
+Info    : Deleting instances not driving any primary outputs. [GLO-34]
+        : Deleting 1 hierarchical instance.
+        : Optimizations such as constant propagation or redundancy removal could change the connections so a hierarchical instance does not drive any primary outputs anymore. To see the list of deleted hierarchical instances, set the 'information_level' attribute to 2 or above. If the message is truncated set the message attribute 'truncate' to false to see the complete list. To prevent this optimization, set the 'delete_unloaded_insts' root/subdesign attribute to 'false' or 'preserve' instance attribute to 'true'.
+  total runtime for constant propagation: 00:02 walltime (min:sec)
+
+Stage: pre_early_cg
+-----------------------------------------------
+| Transform | Accepts | Rejects | Runtime (s) | 
+-----------------------------------------------
+-----------------------------------------------
+Mapping ChipWare ICG instances in aes128_core
+Found 0 unmapped ChipWare ICG instances
+Mapped 0 of 0 ChipWare ICG instances
+##Generic Timing Info: typical gate delay   68.4 ps   std_slew:    2.4 ps   std_load:  4.6 fF  for library domain _default_
+Starting mux data reorder optimization [v1.0] (stage: pre_to_gen_setup, startdef: aes128_core, recur: true)
+Completed mux data reorder optimization (accepts: 0, rejects: 0, runtime: 0.001s)
+
+Stage: pre_to_gen_setup
+------------------------------------------------------
+| Transform        | Accepts | Rejects | Runtime (s) | 
+------------------------------------------------------
+| other transforms |       0 |       0 |        0.00 | 
+------------------------------------------------------
+Running DP early constant propagation (netlist aes128_core)...
+Running DP early redundancy removal
+Completed DP early redundancy removal on aes128_core (runtime = 0.0s)
+Multi-threaded constant propagation [4|0] ...
+...done running DP early constant propagation (0 seconds CPU time, 1 seconds wall time, netlist aes128_core).
+Info    : Deleting instances not driving any primary outputs. [GLO-34]
+        : Deleting 2 hierarchical instances.
+Info    : Synthesizing. [SYNTH-1]
+        : Synthesizing 'aes128_core' to generic gates using 'medium' effort.
+Running Synthesis Turbo Flow Version 4.
+Info    : Partition Based Synthesis execution skipped. [PHYS-752]
+        : Design size is less than the partition size '100000' for distributed generic optimization to kick in.
+Starting mux data reorder optimization [v1.0] (stage: pre_to_gen_setup, startdef: aes128_core, recur: true)
+Completed mux data reorder optimization (accepts: 0, rejects: 0, runtime: 0.006s)
+
+Stage: pre_to_gen_setup
+------------------------------------------------------
+| Transform        | Accepts | Rejects | Runtime (s) | 
+------------------------------------------------------
+| other transforms |       0 |       0 |        0.01 | 
+------------------------------------------------------
+Starting mux data reorder optimization [v1.0] (stage: post_to_gen_setup, startdef: aes128_core, recur: true)
+Completed mux data reorder optimization (accepts: 0, rejects: 0, runtime: 0.000s)
+
+Stage: post_to_gen_setup
+------------------------------------------------------
+| Transform        | Accepts | Rejects | Runtime (s) | 
+------------------------------------------------------
+| other transforms |       0 |       0 |        0.00 | 
+------------------------------------------------------
+Running Unified Mux Engine Tricks...
+Completed Unified Mux Engine Tricks
+
+Stage: pre_hlo_rtlopt
+------------------------------------------------------
+| Trick            | Accepts | Rejects | Runtime (s) | 
+------------------------------------------------------
+| other transforms |       0 |       0 |        0.00 | 
+------------------------------------------------------
+Begin SDR optimization CTX_region 
+No special hier is found 
+End SDR optimization CTX_region 
+Begin SDR optimization UME_region 
+No special hier is found 
+End SDR optimization UME_region 
+Begin SDR optimization IMPL_BASED_region 
+No special hier is found 
+End SDR optimization IMPL_BASED_region 
+Starting timing based select reordering [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed timing based select reordering (accepts: 0, rejects: 0, runtime: 0.438s)
+Starting recase case-box optimization [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed recase case-box optimization (accepts: 0, rejects: 0, runtime: 0.024s)
+Starting infer macro optimization [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed infer macro optimization (accepts: 0, rejects: 13, runtime: 0.017s)
+Starting decode mux sandwich optimization [v2.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed decode mux sandwich optimization (accepts: 0, rejects: 0, runtime: 0.001s)
+Starting decode mux optimization [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed decode mux optimization (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting chop wide muxes [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed chop wide muxes (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting common data mux cascade opt [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed common data mux cascade opt (accepts: 0, rejects: 0, runtime: 0.001s)
+Starting mux input consolidation [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed mux input consolidation (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting constant-data mux optimization [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed constant-data mux optimization (accepts: 0, rejects: 0, runtime: 0.001s)
+Starting chain-to-tree inequality transform [v2.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed chain-to-tree inequality transform (accepts: 0, rejects: 0, runtime: 0.018s)
+Starting reconvergence optimization [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed reconvergence optimization (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting logic restructure optimization [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed logic restructure optimization (accepts: 0, rejects: 0, runtime: 0.001s)
+Starting identity transform [v3.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed identity transform (accepts: 0, rejects: 0, runtime: 0.002s)
+Starting reduce operator chain [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed reduce operator chain (accepts: 0, rejects: 0, runtime: 0.001s)
+Starting common data mux cascade opt [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed common data mux cascade opt (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting mux input consolidation [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed mux input consolidation (accepts: 0, rejects: 0, runtime: 0.001s)
+Starting optimize datapath elements [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed optimize datapath elements (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting datapath recasting [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed datapath recasting (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting word-level redundancy removal [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Word-level redundancy removal for def aes128_core (round= 0, cands= 15, i/o= 11/10)
+Word-level redundancy removal for def aes128_core (round= 1, cands= 15, i/o= 11/10)
+Word-level redundancy removal for def mixcolumns (round= 0, cands= 4, i/o= 5/4)
+Word-level redundancy removal for def mixcolumns (round= 1, cands= 4, i/o= 5/4)
+Word-level redundancy removal for def sbox (round= 0, cands= 253, i/o= 7/68)
+Word-level redundancy removal for def sbox (round= 1, cands= 253, i/o= 7/68)
+Word-level redundancy removal for def addroundkey (round= 0, cands= 0, i/o= 0/0)
+Word-level redundancy removal for def addroundkey (round= 1, cands= 0, i/o= 0/0)
+Word-level redundancy removal for def keyexp (round= 0, cands= 0, i/o= 0/0)
+Word-level redundancy removal for def keyexp (round= 1, cands= 0, i/o= 0/0)
+Completed word-level redundancy removal (accepts: 0, rejects: 0, runtime: 1.258s)
+Starting clip mux common data inputs [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed clip mux common data inputs (accepts: 0, rejects: 0, runtime: 0.001s)
+Starting clip the non-user hierarchies [v2.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed clip the non-user hierarchies (accepts: 0, rejects: 0, runtime: 0.000s)
+Starting basic netlist cleanup [v1.0] (stage: pre_rtlopt, startdef: aes128_core, recur: true)
+Completed basic netlist cleanup (accepts: 0, rejects: 0, runtime: 0.000s)
+
+Stage: pre_rtlopt
+------------------------------------------------------
+| Transform        | Accepts | Rejects | Runtime (s) | 
+------------------------------------------------------
+| other transforms |       0 |      13 |        1.76 | 
+------------------------------------------------------
+Running Unified Mux Engine Tricks...
+Completed Unified Mux Engine Tricks
+
+Stage: post_hlo_rtlopt
+------------------------------------------------------
+| Trick            | Accepts | Rejects | Runtime (s) | 
+------------------------------------------------------
+| other transforms |       0 |       0 |        0.00 | 
+------------------------------------------------------
+Number of big hc bmuxes before = 0
+
+==========================
+ Sanity Check for PRE-DATAPATH 
+==========================
+                Boundary check : PASS (TOTAL:   42, PASS:   42, BREAK:    0, SKIPPED:    0)
+     Hw code and builder check : PASS (TOTAL:    0, PASS:    0, BREAK:    0, SKIPPED:    0)
+ PhaseTable connectivity check : PASS (TOTAL:    6, PASS:    6, BREAK:    0, SKIPPED:    0)
+          Rebuildability check : PASS (TOTAL:    6, PASS:    6, BREAK:    0, SKIPPED:    0)
+==========================
+
+
+Another Ctrl-C within 1 second will terminate the tool.
+CURRENT RESOURCES: RT {elapsed: 66s, ST: 47s, FG: 46s, CPU: 78.7%}, MEM {curr: 2.7G, peak: 2.7G, phys curr: 1.1G, phys peak: 1.1G}, SYS {load: 1.2, cpu: 24, total: 46.9G, free: 18.9G}
+
+Segmentation Fault accessing address 20.
+
+Fatal internal error, code 11 (Segmentation fault)
+
+Dumping stack trace (tid:7fd3c14f23c0/main thread).
+
+Operating System: linux
+Product Version: 26.10-p002_1
+Build Date: Jun 16 2026 16:05:44
+Executable: /ECEnet/Apps1/linux/Cadence/DDI261/GENUS261/tools.lnx86/synth/bin/64bit/genus
+Startup Options: -f syn.tcl -log logs/genus.log 
+Current Directory: /Users/Grad/asubedi/eece7353/aes128/syn
+Stack trace:
+Thread 54 (Thread 0x7fd388229700 (LWP 1923059) "QDBusConnection"):
+#0  0x00007fd3d6a27c46 in ppoll () from /usr/lib64/libc.so.6
+#1  0x00007fd3ec0c6cc9 in qt_safe_poll(pollfd*, unsigned long, timespec const*) () from /ECEnet/Apps1/linux/Cadence/DDI261/GENUS261/tools.lnx86/synth/bin/64bit/../../../Qt/v5/64bit/lib/libcdsQt5Core.so.5
+#2  0x00007fd3ec0c8226 in QEventDispatcherUNIX::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) () from /ECEnet/Apps1/linux/Cadence/DDI261/GENUS261/tools.lnx86/synth/bin/64bit/../../../Qt/v5/64bit/lib/libcdsQt5Core.so.5
+#3  0x00007fd3ec07424b in QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>) () from /ECEnet/Apps1/linux/Cadence/DDI261/GENUS261/tools.lnx86/synth/bin/64bit/../../../Qt/v5/64bit/lib/libcdsQt5Core.so.5
+#4  0x00007fd3ebe7eda7 in QThread::exec() () from /ECEnet/Apps1/linux/Cadence/DDI261/GENUS261/tools.lnx86/synth/bin/64bit/../../../Qt/v5/64bit/lib/libcdsQt5Core.so.5
+#5  0x00007fd3c811e297 in ?? () from /ECEnet/Apps1/linux/Cadence/DDI261/GENUS261/tools.lnx86/Qt/v5/64bit/lib/libcdsQt5DBus.so.5
+#6  0x00007fd3ebe7fe09 in ?? () from /ECEnet/Apps1/linux/Cadence/DDI261/GENUS261/tools.lnx86/synth/bin/64bit/../../../Qt/v5/64bit/lib/libcdsQt5Core.so.5
+#7  0x000000000ab1bb5e in create_head(void*) ()
+#8  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#9  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 53 (Thread 0x7fd38c727700 (LWP 1922630) "genus"):
+#0  0x00007fd3d6a2a3af in select () from /usr/lib64/libc.so.6
+#1  0x000000000aa6ac86 in RedirectOutputHelperThread::helper_thread(bool) ()
+#2  0x000000000ab1bb5e in create_head(void*) ()
+#3  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#4  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 52 (Thread 0x7fd397b59700 (LWP 1922539) "genus"):
+#0  0x00007fd3dbdede20 in nanosleep () from /usr/lib64/libpthread.so.0
+#1  0x000000000a3ed471 in lic_recheck(void*) ()
+#2  0x000000000ab1bb5e in create_head(void*) ()
+#3  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#4  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 51 (Thread 0x7fd398860700 (LWP 1922538) "genus:disk$0"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b85378fb in util_queue_thread_func () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 50 (Thread 0x7fd3991a2700 (LWP 1922537) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 49 (Thread 0x7fd3999a3700 (LWP 1922536) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 48 (Thread 0x7fd39a1a4700 (LWP 1922535) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 47 (Thread 0x7fd39a9a5700 (LWP 1922534) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 46 (Thread 0x7fd39b1a6700 (LWP 1922533) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 45 (Thread 0x7fd39b9a7700 (LWP 1922532) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 44 (Thread 0x7fd39c1a8700 (LWP 1922531) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 43 (Thread 0x7fd39c9a9700 (LWP 1922530) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 42 (Thread 0x7fd39d1aa700 (LWP 1922529) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 41 (Thread 0x7fd39d9ab700 (LWP 1922528) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 40 (Thread 0x7fd39e1ac700 (LWP 1922527) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 39 (Thread 0x7fd39e9ad700 (LWP 1922526) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 38 (Thread 0x7fd39f1ae700 (LWP 1922525) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 37 (Thread 0x7fd39f9af700 (LWP 1922524) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 36 (Thread 0x7fd3a01b0700 (LWP 1922523) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 35 (Thread 0x7fd3a09b1700 (LWP 1922522) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 34 (Thread 0x7fd3a11b2700 (LWP 1922521) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 33 (Thread 0x7fd3a19b3700 (LWP 1922520) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 32 (Thread 0x7fd3a21b4700 (LWP 1922519) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 31 (Thread 0x7fd3a29b5700 (LWP 1922518) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 30 (Thread 0x7fd3a31b6700 (LWP 1922517) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 29 (Thread 0x7fd3a39b7700 (LWP 1922516) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 28 (Thread 0x7fd3a41b8700 (LWP 1922515) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 27 (Thread 0x7fd3a49b9700 (LWP 1922514) "genus"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb28b0 in lp_cs_tpool_worker () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 26 (Thread 0x7fd3a51ba700 (LWP 1922513) "llvmpipe-23"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 25 (Thread 0x7fd3a59bb700 (LWP 1922512) "llvmpipe-22"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 24 (Thread 0x7fd3a61bc700 (LWP 1922511) "llvmpipe-21"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 23 (Thread 0x7fd3a69bd700 (LWP 1922510) "llvmpipe-20"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 22 (Thread 0x7fd3a71be700 (LWP 1922509) "llvmpipe-19"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 21 (Thread 0x7fd3a79bf700 (LWP 1922508) "llvmpipe-18"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 20 (Thread 0x7fd3a82c0700 (LWP 1922507) "llvmpipe-17"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 19 (Thread 0x7fd3a8ac1700 (LWP 1922506) "llvmpipe-16"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 18 (Thread 0x7fd3a92c2700 (LWP 1922505) "llvmpipe-15"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 17 (Thread 0x7fd3a9ac3700 (LWP 1922504) "llvmpipe-14"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 16 (Thread 0x7fd3aa2c4700 (LWP 1922503) "llvmpipe-13"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 15 (Thread 0x7fd3aaac5700 (LWP 1922502) "llvmpipe-12"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 14 (Thread 0x7fd3ab2c6700 (LWP 1922501) "llvmpipe-11"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 13 (Thread 0x7fd3abac7700 (LWP 1922500) "llvmpipe-10"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 12 (Thread 0x7fd3ac2c8700 (LWP 1922499) "llvmpipe-9"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 11 (Thread 0x7fd3acac9700 (LWP 1922498) "llvmpipe-8"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 10 (Thread 0x7fd3ad2ca700 (LWP 1922497) "llvmpipe-7"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 9 (Thread 0x7fd3adacb700 (LWP 1922496) "llvmpipe-6"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 8 (Thread 0x7fd3ae2cc700 (LWP 1922495) "llvmpipe-5"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 7 (Thread 0x7fd3aeacd700 (LWP 1922494) "llvmpipe-4"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 6 (Thread 0x7fd3af2ce700 (LWP 1922493) "llvmpipe-3"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 5 (Thread 0x7fd3afacf700 (LWP 1922492) "llvmpipe-2"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 4 (Thread 0x7fd3b02d0700 (LWP 1922491) "llvmpipe-1"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 3 (Thread 0x7fd3b0ad1700 (LWP 1922490) "llvmpipe-0"):
+#0  0x00007fd3dbdea371 in pthread_cond_wait@@GLIBC_2.3.2 () from /usr/lib64/libpthread.so.0
+#1  0x00007fd3b8583e5d in cnd_wait () from /usr/lib64/dri/swrast_dri.so
+#2  0x00007fd3b8bb5d13 in thread_function () from /usr/lib64/dri/swrast_dri.so
+#3  0x00007fd3b8583d7b in impl_thrd_routine () from /usr/lib64/dri/swrast_dri.so
+#4  0x000000000ab1bb5e in create_head(void*) ()
+#5  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#6  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 2 (Thread 0x7fd3bc2b4700 (LWP 1922465) "QXcbEventQueue"):
+#0  0x00007fd3d6a27b51 in poll () from /usr/lib64/libc.so.6
+#1  0x00007fd3ee01d6ff in _xcb_conn_wait () from /usr/lib64/libxcb.so.1
+#2  0x00007fd3ee01f38a in xcb_wait_for_event () from /usr/lib64/libxcb.so.1
+#3  0x00007fd3d5333e50 in ?? () from /ECEnet/Apps1/linux/Cadence/DDI261/GENUS261/tools.lnx86/synth/bin/64bit/../../../lib/64bit/../../Qt/v5/64bit/lib/libcdsQt5XcbQpa.so.5
+#4  0x00007fd3ebe7fe09 in ?? () from /ECEnet/Apps1/linux/Cadence/DDI261/GENUS261/tools.lnx86/synth/bin/64bit/../../../Qt/v5/64bit/lib/libcdsQt5Core.so.5
+#5  0x000000000ab1bb5e in create_head(void*) ()
+#6  0x00007fd3dbde41ca in start_thread () from /usr/lib64/libpthread.so.0
+#7  0x00007fd3d6a347d3 in clone () from /usr/lib64/libc.so.6
+Thread 1 (Thread 0x7fd3c14f23c0 (LWP 1922435) "genus"):
+#0  0x00007fd3dbdee312 in waitpid () from /usr/lib64/libpthread.so.0
+#1  0x000000000ab1cedb in pstack_stacktrace(int, _IO_FILE*) ()
+#2  0x000000000ab1d88a in dump_stack_trace_low(_IO_FILE*, _IO_FILE*, unsigned long*, bool, bool) ()
+#3  0x000000000ab1f8cb in sig_exit(int) ()
+#4  0x000000000aa7a9bb in fatal_handler(int) ()
+#5  0x000000000ab1fb1f in segv_fatal_handler(int, siginfo_t*) ()
+#6  <signal handler called>
+#7  0x00000000028d38e0 in MacroTemplate::Signal::is_macro_input() const ()
+#8  0x0000000002a2480b in MacroBinding::bind(MacroTemplate::Signal&, MacroTemplate::Signal&) ()
+#9  0x00000000029b9a87 in MacroLibrary::define_and_bind_add_reset_chain(int) ()
+#10 0x00000000029b0346 in MacroLibrary::initialize() ()
+#11 0x00000000029b8a75 in MacroLibrary::binding(char const*, char const*) ()
+#12 0x00000000030b10dc in create_dp_region_const_op_optmize_list(Hasht*, bool, bool) ()
+#13 0x00000000030ef572 in dp_region_const_op_optmize_func(GBI::Gdef*, timing_model_effort, bool, bool) ()
+#14 0x00000000030ef73f in datapath_qor_rewriting(GBI::Netlist*, timing_model_effort) ()
+#15 0x0000000002f02c1a in dpopt_prepare_netlist(GBI::Netlist*) ()
+#16 0x0000000002f106a7 in perform_dp_optimization(GBI::Netlist*, bool) ()
+#17 0x0000000002da7217 in perform_rtl_optimization(GBI::Netlist*, effort_type, effort_type) ()
+#18 0x0000000001225683 in synth_one_design_int(GBI::Gdef*, syn_conf&, char const*) ()
+#19 0x0000000001227133 in synth_one_design(GBI::Gdef*, syn_conf&, char const*) ()
+#20 0x00000000011d9492 in synthesize_internal_cmd(void*, Tcl_Interp*, int, Tcl_Obj* const*, bool) ()
+#21 0x00000000011d99c8 in synthesize_private_cmd(void*, Tcl_Interp*, int, Tcl_Obj* const*) ()
+#22 0x000000000a507e82 in rc_cmd(void*, Tcl_Interp*, int, Tcl_Obj* const*) ()
+#23 0x000000000b319856 in TclNRRunCallbacks ()
+#24 0x000000000b31ae7c in TclEvalEx ()
+#25 0x000000000b31b6f3 in Tcl_CDNSEvalEx ()
+#26 0x000000000b31b725 in Tcl_Eval ()
+#27 0x000000000a462768 in char* my_tcl_eval_internal<false>(char const*) ()
+#28 0x00000000011ef69c in pbs_gen_def(GBI::Gdef*, syn_conf&) ()
+#29 0x000000000122510e in synth_one_design_int(GBI::Gdef*, syn_conf&, char const*) ()
+#30 0x0000000001227133 in synth_one_design(GBI::Gdef*, syn_conf&, char const*) ()
+#31 0x00000000011dcf23 in syn_generic_cmd(void*, Tcl_Interp*, int, Tcl_Obj* const*) ()
+#32 0x000000000a507e82 in rc_cmd(void*, Tcl_Interp*, int, Tcl_Obj* const*) ()
+#33 0x000000000b319856 in TclNRRunCallbacks ()
+#34 0x000000000b31ae7c in TclEvalEx ()
+#35 0x000000000b31b6f3 in Tcl_CDNSEvalEx ()
+#36 0x000000000b31cba1 in TclNREvalObjEx ()
+#37 0x000000000b3d5901 in TclNREvalFile ()
+#38 0x000000000b319856 in TclNRRunCallbacks ()
+#39 0x000000000b31ae7c in TclEvalEx ()
+#40 0x000000000b31b6f3 in Tcl_CDNSEvalEx ()
+#41 0x000000000b31b725 in Tcl_Eval ()
+#42 0x000000000a3dd127 in load_tcl_code(int, char**) ()
+#43 0x000000000a5f1e60 in tcltk_startup_dmn_call ()
+#44 0x000000000b3dcf5d in Tcl_MainEx ()
+#45 0x000000000083423f in main ()
+
+Abnormal exit.

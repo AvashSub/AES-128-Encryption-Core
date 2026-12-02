@@ -1,0 +1,18 @@
+nohup: ignoring input
+=== DRC after each fix pass:
+  Verification Complete : 1 Viols.
+  Verification Complete : 1 Viols.
+  Verification Complete : 1 Viols.
+=== connectivity:
+  Verification Complete : 0 Viols.  0 Wrngs.
+=== timing (setup, then hold):
+|           WNS (ns):|  0.123  |  0.123  |  0.145  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|           WNS (ns):|  0.152  |  0.152  |  0.347  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+=== power:
+Total Power:                20.09646165
+=== output files:
+-rw-r--r--. 1 asubedi systems 13146104 Dec  2 13:11 final_2p5.gds
+-rw-r--r--. 1 asubedi systems   936441 Dec  2 13:11 final_2p5.v
+=== errors:

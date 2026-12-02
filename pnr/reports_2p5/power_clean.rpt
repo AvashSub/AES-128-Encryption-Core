@@ -1,0 +1,97 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 26.10-p003_1 (64bit) 06/17/2026 14:23 (Linux 4.18.0-305.el8.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-02 14:34:32 (2026-Dec-02 19:34:32 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: aes128_core
+*
+*	Liberty Libraries used: 
+*	        av_typ: /Users/Grad/asubedi/eece7353/aes128/pnr/db_2p5/07_diag.enc.dat/libs/mmmc/gscl45nm.lib
+*
+*	Power Domain used: 
+*              Rail:        vdd      Voltage:        1.1 
+*
+*       Power View : av_typ
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile reports_2p5/power_clean.rpt
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:       11.11133415 	   55.2792%
+Total Switching Power:       8.80424611 	   43.8014%
+Total Leakage Power:         0.18480928 	    0.9194%
+Total Power:                20.10038954 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                         3.796      0.6779     0.02846       4.503        22.4 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                      7.179       7.747      0.1556       15.08       75.03 
+Clock (Combinational)             0.1361      0.3793   0.0007725      0.5162       2.568 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                              11.11       8.804      0.1848        20.1         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+vdd                       1.1      11.11       8.804      0.1848        20.1         100 
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+clk                               0.1361      0.3793   0.0007725      0.5162       2.568 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)      0.1361      0.3793   0.0007725      0.5162       2.568 
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.002500 usec 
+Clock Toggle Rate:   800.0000 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power:       CTS_ccl_a_buf_00007 (BUFX4):          0.04313 
+*                Highest Leakage Power:                busy_q_reg (DFFSR):        0.0001086 
+*          Total Cap:      1.25805e-10 F
+*          Total instances in design: 12318
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

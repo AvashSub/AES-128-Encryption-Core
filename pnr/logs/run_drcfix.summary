@@ -1,0 +1,15 @@
+nohup: ignoring input
+=== DRC after fix 1, then fix 2 (if it ran):
+  Verification Complete : 1 Viols.
+  Verification Complete : 1 Viols.
+=== markers: DRCFIX1/2 reached:
+=== connectivity:
+  Verification Complete : 0 Viols.  0 Wrngs.
+=== timing (setup, then hold):
+|           WNS (ns):|  0.123  |  0.123  |  0.145  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|           WNS (ns):|  0.152  |  0.152  |  0.347  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+=== power:
+Total Power:                20.09646249
+=== errors:

@@ -1,0 +1,15 @@
+nohup: ignoring input
+=== DRC then connectivity:
+  Verification Complete : 0 Viols.
+  Verification Complete : 0 Viols.  0 Wrngs.
+=== timing (setup, then hold):
+|           WNS (ns):|  0.118  |  0.118  |  0.146  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|           WNS (ns):|  0.151  |  0.151  |  0.345  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+=== power:
+Total Power:                20.10038954
+=== files:
+-rw-r--r--. 1 asubedi systems 13147110 Dec  2 14:34 final_clean.gds
+-rw-r--r--. 1 asubedi systems   936443 Dec  2 14:34 final_clean.v
+=== errors:

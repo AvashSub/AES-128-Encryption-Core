@@ -1,0 +1,17 @@
+nohup: ignoring input
+=== Genus slack:
+             Slack:=      57                  
+=== Genus cells/area:
+aes128_core NA                 15879  40884.477     0.000    40884.477 <none> (D)  
+=== DRC / connectivity:
+  Verification Complete : 2 Viols.
+  Verification Complete : 1 Viols.
+  Verification Complete : 0 Viols.  0 Wrngs.
+=== timing (setup then hold):
+|           WNS (ns):| -0.065  | -0.023  | -0.065  |
+|           TNS (ns):| -2.922  | -0.271  | -2.922  |
+|           WNS (ns):|  0.151  |  0.151  |  0.347  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+=== power:
+Total Power:                20.66457726
+=== errors:
