@@ -1,0 +1,22 @@
+nohup: ignoring input
+=== syn_2p0ns
+PASS: 3925841d02dc09fbdc118597196a0b32
+PASS: 69c4e0d86a7b0430d8cdb78070b4c55a
+PASS: 21794f5b6b582b7a6e6f7c3442732b5a
+PASS: mid-run reset handled, core idle
+PASS: 69c4e0d86a7b0430d8cdb78070b4c55a
+ALL TESTS PASSED
+=== syn_2p5ns
+PASS: 3925841d02dc09fbdc118597196a0b32
+PASS: 69c4e0d86a7b0430d8cdb78070b4c55a
+PASS: 21794f5b6b582b7a6e6f7c3442732b5a
+PASS: mid-run reset handled, core idle
+PASS: 69c4e0d86a7b0430d8cdb78070b4c55a
+ALL TESTS PASSED
+=== post_layout
+PASS: 3925841d02dc09fbdc118597196a0b32
+PASS: 69c4e0d86a7b0430d8cdb78070b4c55a
+PASS: 21794f5b6b582b7a6e6f7c3442732b5a
+PASS: mid-run reset handled, core idle
+PASS: 69c4e0d86a7b0430d8cdb78070b4c55a
+ALL TESTS PASSED
