@@ -32,3 +32,4 @@ syn/genus.log*
 pnr/.GenusRestruct_*/
 syn/.GenusRestruct_*/
 syn/.rs_*
+pnr/logs/innovus_gui.*
