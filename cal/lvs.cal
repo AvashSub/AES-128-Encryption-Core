@@ -1,0 +1,7 @@
+LAYOUT PATH "aes_lvs.gds"
+LAYOUT PRIMARY "aes128_core"
+LAYOUT SYSTEM GDSII
+SOURCE PATH "aes_src.sp"
+SOURCE PRIMARY "aes128_core"
+SOURCE SYSTEM SPICE
+INCLUDE "lvs_rules.rul"
