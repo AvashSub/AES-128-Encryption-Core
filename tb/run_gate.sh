@@ -14,3 +14,4 @@ run() {
 run syn_2p0ns ../syn/netlist_2.0ns/aes128_core_netlist.v
 run syn_2p5ns ../syn/netlist_2.5ns/aes128_core_netlist.v
 run post_layout ../pnr/final_clean.v
+run post_tie ../pnr/final_tie.v
