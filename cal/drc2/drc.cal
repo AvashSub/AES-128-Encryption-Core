@@ -1,0 +1,7 @@
+LAYOUT PATH "../aes_lvs.gds"
+LAYOUT PRIMARY "aes128_core"
+LAYOUT SYSTEM GDSII
+DRC RESULTS DATABASE "drc.results" ASCII
+DRC SUMMARY REPORT "drc.summary"
+DRC MAXIMUM RESULTS 1000
+INCLUDE "/ECEnet/Apps1/linux/FreePDK45/ncsu_basekit/techfile/calibre/calibreDRC.rul"
