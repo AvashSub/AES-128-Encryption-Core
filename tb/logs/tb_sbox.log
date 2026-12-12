@@ -1,5 +1,5 @@
 xrun: 26.03-s007: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
-TOOL:	xrun	26.03-s007: Started on Nov 25, 2026 at 17:28:24 EST
+TOOL:	xrun	26.03-s007: Started on Dec 12, 2026 at 09:34:03 EST
 xrun
 	-sv
 	-access +rwc
@@ -37,4 +37,4 @@ PASS: all 256 entries match and the S-box is a bijection
 Simulation complete via $finish(1) at time 256 NS + 0
 ./tb_sbox.v:38         $finish;
 xcelium> exit
-TOOL:	xrun	26.03-s007: Exiting on Nov 25, 2026 at 17:28:28 EST  (total: 00:00:04)
+TOOL:	xrun	26.03-s007: Exiting on Dec 12, 2026 at 09:34:08 EST  (total: 00:00:05)

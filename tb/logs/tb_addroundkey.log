@@ -1,5 +1,5 @@
 xrun: 26.03-s007: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
-TOOL:	xrun	26.03-s007: Started on Nov 25, 2026 at 17:28:36 EST
+TOOL:	xrun	26.03-s007: Started on Dec 12, 2026 at 09:34:17 EST
 xrun
 	-sv
 	-access +rwc
@@ -37,4 +37,4 @@ PASS: addroundkey matches FIPS-197 and the XOR properties
 Simulation complete via $finish(1) at time 4 NS + 0
 ./tb_addroundkey.v:53         $finish;
 xcelium> exit
-TOOL:	xrun	26.03-s007: Exiting on Nov 25, 2026 at 17:28:40 EST  (total: 00:00:04)
+TOOL:	xrun	26.03-s007: Exiting on Dec 12, 2026 at 09:34:21 EST  (total: 00:00:04)
